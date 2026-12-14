@@ -14,5 +14,5 @@ jobs:
         run: curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
       - name: Login with GitHub OIDC
         run: ./mcp-publisher login github-oidc
-      - name: Mark all versions as deleted
-        run: ./mcp-publisher status --status deleted --all-versions --message "Service withdrawn" io.github.Giann0pann0/change-diary
+      - name: Mark version 0.3.0 as deleted
+        run: ./mcp-publisher status --status deleted --message "Service withdrawn" io.github.Giann0pann0/change-diary 0.3.0
