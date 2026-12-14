@@ -1,21 +1,18 @@
-# Publishes server.json to the official MCP Registry.
-# Runs only when started by hand (Actions > Publish to MCP Registry > Run workflow).
-name: Publish to MCP Registry
+# Marks the server as withdrawn in the official MCP Registry.
+# Runs only when started by hand.
+name: Withdraw from MCP Registry
 on:
   workflow_dispatch:
 permissions:
   id-token: write
   contents: read
 jobs:
-  publish:
+  withdraw:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Install mcp-publisher
         run: curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-      - name: Validate
-        run: ./mcp-publisher validate
       - name: Login with GitHub OIDC
         run: ./mcp-publisher login github-oidc
-      - name: Publish
-        run: ./mcp-publisher publish
+      - name: Mark all versions as deleted
+        run: ./mcp-publisher status --status deleted --all-versions --message "Service withdrawn" io.github.Giann0pann0/change-diary
